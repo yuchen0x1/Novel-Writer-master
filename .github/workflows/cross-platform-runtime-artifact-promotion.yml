@@ -131,7 +131,7 @@ jobs:
           node-version: '22.23.1'
 
       - name: Download only this run's verified package
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           artifact-ids: ${{ needs.plan-and-verify.outputs.verified_artifact_id }}
           path: verified-package-download
@@ -213,7 +213,7 @@ jobs:
           node-version: '22.23.1'
 
       - name: Download only this publication's saved provenance
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           artifact-ids: ${{ needs.publish.outputs.provenance_artifact_id }}
           path: release-provenance
