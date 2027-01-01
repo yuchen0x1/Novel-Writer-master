@@ -63,13 +63,13 @@ jobs:
           test "$GITHUB_REF" = "refs/heads/$DEFAULT_BRANCH"
 
       - name: Checkout trusted promotion code
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: Set up fixed verifier runtime
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '22.23.1'
 
@@ -103,7 +103,7 @@ jobs:
 
       - name: Preserve the verified same-byte package
         id: upload-verified
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: verified-desktop-release-${{ inputs.expected_sha }}
           path: verified-package
@@ -120,18 +120,18 @@ jobs:
       provenance_artifact_id: ${{ steps.upload-provenance.outcome == 'success' && steps.upload-provenance.outputs.artifact-id || '' }}
     steps:
       - name: Checkout the same trusted promotion code
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: Set up fixed verifier runtime
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '22.23.1'
 
       - name: Download only this run's verified package
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           artifact-ids: ${{ needs.plan-and-verify.outputs.verified_artifact_id }}
           path: verified-package-download
@@ -174,7 +174,7 @@ jobs:
         id: upload-provenance
         if: steps.record-provenance.outcome == 'success'
         continue-on-error: true
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: release-provenance-${{ inputs.expected_sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: release-provenance/release-provenance.json
@@ -202,18 +202,18 @@ jobs:
       VERIFIED_ARTIFACT_DIGEST: ${{ needs.plan-and-verify.outputs.verified_artifact_digest }}
     steps:
       - name: Checkout trusted housekeeping code without publisher permissions
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: Set up fixed verifier runtime
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '22.23.1'
 
       - name: Download only this publication's saved provenance
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           artifact-ids: ${{ needs.publish.outputs.provenance_artifact_id }}
           path: release-provenance
